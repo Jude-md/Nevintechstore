@@ -229,7 +229,7 @@
       }
       .card.requested {
         border: 2px solid var(--blue, #0a4fe0);
-        box-shadow: 0 14px 34px rgba(10,79,224,.16);
+        box-shadow: 0 14px 34px rgba(10, 79, 224, 0.16);
       }
       .card:hover {
         transform: translateY(-4px);
@@ -444,7 +444,7 @@
       //   "Google Pixel 7 Pro 128GB"        ->  images/google-pixel-7-pro-128gb.jpg
       // (images/README.txt in the zip lists the file name for every phone.)
       // Phones with no photo yet show a drawn placeholder phone.
-      const AUTO_IMAGES = true;
+      const AUTO_IMAGES = false; // set to true if you want to use automatic photos instead of the drawn placeholders
       const IMAGE_FOLDER = "images/";
       const IMAGE_EXTENSION = ".jpg";
       const DEFAULT_FIT = "contain"; // "contain" = show the whole photo, "cover" = fill the box and crop
@@ -628,7 +628,7 @@
           fit: "contain",
           position: "50% 62%",
         },
-           {
+        {
           name: "Google Pixel 11 Pro XL 256GB",
           price: 1100000,
           image: "Images/Pixel 11.webp",
@@ -687,9 +687,7 @@
         "product",
       );
       const requestedProductIndex = requestedProduct
-        ? PHONES.findIndex(
-            (p) => squash(p.name) === squash(requestedProduct),
-          )
+        ? PHONES.findIndex((p) => squash(p.name) === squash(requestedProduct))
         : -1;
 
       // ----- Search: every word typed must appear in the phone name ("s23 ultra", "s23ultra", "pixel 7 pro" all work) -----
@@ -882,7 +880,9 @@
       render();
       if (requestedProductIndex >= 0) {
         requestAnimationFrame(() => {
-          const selectedCard = document.getElementById(`product-${requestedProductIndex}`);
+          const selectedCard = document.getElementById(
+            `product-${requestedProductIndex}`,
+          );
           selectedCard?.scrollIntoView({ block: "start", behavior: "smooth" });
         });
       }
