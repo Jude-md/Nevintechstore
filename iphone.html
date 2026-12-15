@@ -1,0 +1,772 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>All iPhones - Nevin Tech Store</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #0a1033;
+        --accent: #111111; /* buttons, underline, active chip */
+        --line: #e6e8ec;
+        --muted: #5a6078;
+        --soft: #f5f7f8;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family:
+          "Plus Jakarta Sans",
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          sans-serif;
+        color: var(--ink);
+        background: #fff;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        background: none;
+        border: 0;
+        cursor: pointer;
+      }
+
+      /* ---------- Page ---------- */
+      .catalog {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 48px 32px 64px;
+      }
+
+      .page-actions {
+        margin-bottom: 24px;
+      }
+      .home-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 18px;
+        border: 2px solid var(--accent);
+        border-radius: 999px;
+        background: #fff;
+        font-size: 15px;
+        font-weight: 700;
+        transition:
+          background 0.15s,
+          color 0.15s,
+          transform 0.15s;
+      }
+      .home-button:hover {
+        background: var(--accent);
+        color: #fff;
+        transform: translateY(-1px);
+      }
+      .home-button svg {
+        width: 18px;
+        height: 18px;
+      }
+
+      .top {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 24px;
+        flex-wrap: wrap;
+      }
+      .top h1 {
+        font-size: 34px;
+        font-weight: 800;
+        letter-spacing: -0.5px;
+      }
+      .top h1::after {
+        content: "";
+        display: block;
+        width: 56px;
+        height: 3px;
+        margin-top: 8px;
+        background: var(--accent);
+        border-radius: 2px;
+      }
+
+      /* ---------- Search ---------- */
+      .search {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        width: min(440px, 100%);
+        padding: 5px 5px 5px 20px;
+        background: #fff;
+        border: 2px solid var(--accent);
+        border-radius: 999px;
+      }
+      .search:focus-within {
+        box-shadow: 0 0 0 4px rgba(17, 17, 17, 0.12);
+      }
+      .search input {
+        flex: 1;
+        min-width: 0;
+        border: 0;
+        outline: 0;
+        background: none;
+        font: inherit;
+        font-size: 16px;
+        font-weight: 500;
+        color: var(--ink);
+        padding: 10px 0;
+      }
+      .search input::placeholder {
+        color: #7a8096;
+      }
+      .search input::-webkit-search-cancel-button {
+        display: none;
+      }
+      .clear {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        display: none;
+        place-items: center;
+        color: var(--muted);
+      }
+      .clear:hover {
+        background: var(--soft);
+      }
+      .clear.show {
+        display: grid;
+      }
+      .clear svg {
+        width: 16px;
+        height: 16px;
+      }
+      .go {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: var(--accent);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+      }
+      .go svg {
+        width: 20px;
+        height: 20px;
+      }
+
+      /* ---------- Series chips ---------- */
+      .chips {
+        display: flex;
+        gap: 8px;
+        margin-top: 22px;
+        overflow-x: auto;
+        padding-bottom: 4px;
+        scrollbar-width: thin;
+      }
+      .chip {
+        flex-shrink: 0;
+        padding: 9px 18px;
+        border: 1.5px solid var(--line);
+        border-radius: 999px;
+        font-size: 14px;
+        font-weight: 700;
+        background: #fff;
+        transition:
+          background 0.15s,
+          color 0.15s,
+          border-color 0.15s;
+      }
+      .chip:hover {
+        border-color: var(--accent);
+      }
+      .chip.active {
+        background: var(--accent);
+        color: #fff;
+        border-color: var(--accent);
+      }
+
+      .count {
+        margin-top: 18px;
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--muted);
+        min-height: 22px;
+      }
+
+      /* ---------- Cards ---------- */
+      .grid {
+        margin-top: 18px;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+        list-style: none;
+      }
+
+      .card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 14px 14px 20px;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+        scroll-margin-top: 24px;
+      }
+      .card.requested {
+        border: 2px solid var(--blue, #0a4fe0);
+        box-shadow: 0 14px 34px rgba(10,79,224,.16);
+      }
+      .card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 14px 30px rgba(10, 16, 51, 0.1);
+      }
+
+      .photo {
+        width: 100%;
+        aspect-ratio: 4 / 5;
+        border-radius: 14px;
+        overflow: hidden;
+        background: #fff;
+      }
+      .photo img,
+      .photo svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      .photo img {
+        object-fit: cover;
+      }
+
+      .name {
+        margin-top: 14px;
+        font-size: 17px;
+        font-weight: 700;
+        line-height: 1.3;
+      }
+      .price {
+        margin-top: 6px;
+        margin-bottom: 16px;
+        font-size: 22px;
+        font-weight: 800;
+      }
+
+      .get {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin-top: auto;
+        padding: 12px 30px; /* margin-top:auto keeps every Get Now button on the same line */
+        background: var(--accent);
+        color: #fff;
+        border-radius: 999px;
+        font-size: 16px;
+        font-weight: 700;
+        transition:
+          transform 0.15s,
+          box-shadow 0.15s;
+      }
+      .get:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+      }
+      .get svg {
+        width: 19px;
+        height: 19px;
+      }
+
+      a:focus-visible,
+      button:focus-visible,
+      .chip:focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 3px;
+      }
+
+      /* ---------- Empty state ---------- */
+      .empty {
+        grid-column: 1 / -1;
+        text-align: center;
+        padding: 56px 16px;
+        background: var(--soft);
+        border-radius: 22px;
+      }
+      .empty h2 {
+        font-size: 22px;
+        font-weight: 800;
+      }
+      .empty p {
+        margin-top: 8px;
+        color: var(--muted);
+        font-size: 16px;
+      }
+      .empty .get {
+        margin-top: 20px;
+      }
+
+      /* ---------- Responsive ---------- */
+      @media (max-width: 1100px) {
+        .grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+      @media (max-width: 800px) {
+        .grid {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 12px;
+        }
+        .catalog {
+          padding: 32px 16px 48px;
+        }
+      }
+      @media (max-width: 420px) {
+        .name {
+          font-size: 15px;
+        }
+        .price {
+          font-size: 19px;
+          margin-bottom: 12px;
+        }
+        .get {
+          padding: 11px 20px;
+          font-size: 15px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="catalog" id="all-phones">
+      <div class="page-actions">
+        <a class="home-button" href="/home.html" aria-label="Back to home">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.4"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
+          Home
+        </a>
+      </div>
+      <div class="top">
+        <h1>All iPhones</h1>
+        <form class="search" id="search-form" role="search">
+          <input
+            type="search"
+            id="q"
+            placeholder="Search iPhones, e.g. iPhone 13 Pro"
+            aria-label="Search iPhones"
+            autocomplete="off"
+          />
+          <button
+            type="button"
+            class="clear"
+            id="clear"
+            aria-label="Clear search"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.6"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M6 6l12 12M18 6 6 18" />
+            </svg>
+          </button>
+          <button type="submit" class="go" aria-label="Search">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.6"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+          </button>
+        </form>
+      </div>
+
+      <div class="chips" id="chips" aria-label="Filter by series"></div>
+      <p class="count" id="count" aria-live="polite"></p>
+      <ul class="grid" id="grid"></ul>
+    </main>
+
+    <script>
+      /* =====================================================================
+     EDIT THIS BLOCK ONLY - everything below it just builds the page.
+     ===================================================================== */
+
+      // WhatsApp number: country code + number, digits only.
+      const WHATSAPP_NUMBER = "2347049392495";
+
+      // Message sent when someone taps "Get Now". {name} and {price} fill in automatically.
+      const MESSAGE =
+        "Good day, I need you to fetch the information about the {name} ({price}).";
+
+      // Message sent when a search finds nothing. {query} is what they typed.
+      const NOT_FOUND_MESSAGE = "Good day, do you have {query} available?";
+
+      const CURRENCY = "₦";
+
+      // One object per phone. To add a phone, copy a line and change it.
+      //   name     - shown on the card, used by search, and sent in the WhatsApp message
+      //   price    - number only, no commas (200000 shows as ₦200,000)
+      //   image    - OPTIONAL path to a photo in the images/ folder. Leave it out to show
+      //              a drawn placeholder phone until you have the real photo.
+      //   fit      - "contain" = show the whole photo (product shots on white)
+      //              "cover"   = fill the box and crop (photos with a background)
+      //   position - which part to keep when fit is "cover", e.g. "50% 62%" (optional)
+      const PHONES = [
+        {
+          name: "iPhone X 64GB",
+          price: 130000,
+          image: "Images/iphone x.jpg",
+          fit: "contain",
+          position: "50% 62%",
+        },
+        {
+          name: "iPhone XR 64GB",
+          price: 150000,
+          image: "Images/iphone xr.jpg",
+          fit: "contain",
+        },
+        {
+          name: "iPhone XS Max 64GB",
+          price: 180000,
+          image: "Images/iphone xsmas.webp",
+          fit: "contain",
+        },
+        {
+          name: "iPhone 11 64GB",
+          price: 200000,
+          image: "Images/iphone 11.webp",
+          fit: "contain",
+        },
+        {
+          name: "iPhone 11 64GB",
+          price: 270000,
+          image: "Images/iphone 11pro.webp",
+          fit: "contain",
+        },
+        {
+          name: "iPhone 11 Pro Max 64GB",
+          price: 320000,
+          image: "Images/iphone 11pro max.jpg",
+          fit: "contain",
+        },
+        {
+          name: "iPhone 12 128GB",
+          price: 300000,
+          image: "Images/iphone 12.jpg",
+          fit: "contain",
+        },
+        {
+          name: "iPhone 12 Pro 128GB",
+          price: 400000,
+          image: "Images/iphone 12pro.webp",
+          fit: "contain",
+        },
+        {
+          name: "iPhone 12 Pro Max 128GB",
+          price: 480000,
+          image: "Images/iphone 12pro max.webp",
+          fit: "contain",
+        },
+        {
+          name: "iPhone 13 128GB",
+          price: 420000,
+          image: "Images/iphone 13.jpg",
+          fit: "contain",
+        },
+        {
+          name: "iPhone 13 Pro 128GB",
+          price: 520000,
+          image: "Images/iphone 13pro.jpg",
+          fit: "contain",
+        },
+        {
+          name: "iPhone 13 Pro Max 128GB",
+          price: 600000,
+          image: "Images/iphone 13promax.jpg",
+          fit: "contain",
+        },
+        {
+          name: "iPhone 14 128GB",
+          price: 520000,
+          image: "Images/iphone 14.jpg",
+          fit: "contain",
+        },
+        {
+          name: "iPhone 14 Plus 128GB",
+          price: 560000,
+          image: "Images/iphone 14plus.webp",
+          fit: "contain",
+        },
+        {
+          name: "iPhone 14 Pro 128GB",
+          price: 650000,
+          image: "Images/iphone 14pro.jpg",
+          fit: "cover",
+          position: "50% 62%",
+        },
+        {
+          name: "iPhone 14 Pro Max 128GB",
+          price: 750000,
+          image: "Images/iphone 14pro max.jpg",
+          fit: "contain",
+        },
+        {
+          name: "iPhone 15 128GB",
+          price: 650000,
+          image: "Images/iphone 15.jpg",
+          fit: "contain",
+        },
+        {
+          name: "iPhone 15 Pro 128GB",
+          price: 850000,
+          image: "Images/iphone 15 pro.avif",
+          fit: "contain",
+        },
+        {
+          name: "iPhone 15 Pro Max 256GB",
+          price: 1050000,
+          image: "Images/iphone 15pro max.jpg",
+          fit: "contain",
+        },
+        {
+          name: "iPhone 16 128GB",
+          price: 780000,
+          image: "Images/iphone 16.jpg",
+          fit: "contain",
+        },
+        {
+          name: "iPhone 16 Pro 128GB",
+          price: 980000,
+          image: "Images/ipone 16pro.webp",
+          fit: "contain",
+        },
+        {
+          name: "iPhone 16 Pro Max 256GB",
+          price: 1200000,
+          image: "Images/iphone 16promax.jpg",
+          fit: "contain",
+        },
+        {
+          name: "iPhone 17 Air 256GB",
+          price: 25000000,
+          image: "Images/iphone 17Air.jpg",
+          fit: "contain",
+        },
+        {
+          name: "iPhone 17 Pro 256GB",
+          price: 25000000,
+          image: "Images/iphone 17pro.jpg",
+          fit: "contain",
+        },
+        {
+          name: "iPhone 17 Pro Max 256GB",
+          price: 25000000,
+          image: "Images/iphone 17 pro Max.jpg",
+          fit: "contain",
+        },
+        {
+          name: "iPhone 18 Pro 256GB",
+          price: 25000000,
+          image: "Images/iphone 18 pro.webp",
+          fit: "contain",
+        },
+      ];
+
+      /* ===================== end of editable block ===================== */
+
+      const WA_ICON =
+        '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.9L2 22l5.25-1.38A9.9 9.9 0 1 0 12.04 2Zm0 18.1c-1.5 0-2.9-.4-4.1-1.1l-.3-.18-3.1.82.83-3.03-.2-.31a8.1 8.1 0 1 1 6.87 3.8Zm4.45-6.06c-.24-.12-1.44-.71-1.66-.79-.22-.08-.39-.12-.55.12-.16.24-.63.79-.77.95-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.55-1.32-.75-1.8-.2-.47-.4-.41-.55-.42h-.47c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.12 3.64.58.25 1.03.4 1.38.51.58.18 1.1.16 1.52.1.46-.07 1.44-.59 1.64-1.16.2-.57.2-1.06.14-1.16-.06-.1-.22-.16-.46-.28Z"/></svg>';
+
+      const grid = document.getElementById("grid");
+      const input = document.getElementById("q");
+      const clearBtn = document.getElementById("clear");
+      const countEl = document.getElementById("count");
+      const chipsEl = document.getElementById("chips");
+
+      const formatPrice = (n) => CURRENCY + n.toLocaleString("en-NG");
+      const waUrl = (text) =>
+        "https://wa.me/" +
+        WHATSAPP_NUMBER +
+        "?text=" +
+        encodeURIComponent(text);
+      const squash = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, ""); // "iPhone 13 Pro" -> "iphone13pro"
+      const escapeHtml = (s) =>
+        s.replace(
+          /[&<>"]/g,
+          (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c],
+        );
+
+      PHONES.forEach((p) => {
+        p._key = squash(p.name);
+      });
+      const requestedProduct = new URLSearchParams(location.search).get(
+        "product",
+      );
+      const requestedProductIndex = requestedProduct
+        ? PHONES.findIndex((p) => p._key === squash(requestedProduct))
+        : -1;
+
+      // ----- Placeholder art for phones that have no photo yet -----
+      const PALETTE = [
+        ["#d9d9de", "#7a8cf0"],
+        ["#f3d6dc", "#e0689a"],
+        ["#3b3f4a", "#5b5fe0"],
+        ["#cfd8e6", "#3a78f0"],
+        ["#e7dcc9", "#b88a4a"],
+      ];
+      function placeholder(p, i) {
+        const [c1, c2] = PALETTE[i % PALETTE.length];
+        const pro = /pro/i.test(p.name);
+        const island = /iphone (1[5-9]|14 pro)/i.test(p.name);
+        const lens = pro
+          ? '<circle cx="30" cy="30" r="5.5"/><circle cx="46" cy="30" r="5.5"/><circle cx="38" cy="45" r="5.5"/>'
+          : '<circle cx="30" cy="30" r="5.5"/><circle cx="45" cy="44" r="5.5"/>';
+        const top = island
+          ? '<rect x="94" y="17" width="20" height="7" rx="3.5" fill="#0f1115"/>'
+          : '<path d="M89 12h30v3a5 5 0 0 1-5 5H94a5 5 0 0 1-5-5v-3Z" fill="#0f1115"/>';
+        return `<svg viewBox="0 0 160 190" role="img" aria-label="${escapeHtml(p.name)}">
+      <defs><linearGradient id="g${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c2}"/><stop offset="1" stop-color="#0b1a5c"/></linearGradient></defs>
+      <rect x="14" y="14" width="74" height="164" rx="11" fill="${c1}"/>
+      <rect x="21" y="21" width="${pro ? 36 : 34}" height="${pro ? 36 : 34}" rx="10" fill="#000" opacity=".16"/>
+      <g fill="#1a1c2a">${lens}</g>
+      <rect x="64" y="8" width="80" height="170" rx="14" fill="#0f1115"/>
+      <rect x="68" y="12" width="72" height="162" rx="11" fill="url(#g${i})"/>
+      ${top}
+    </svg>`;
+      }
+
+      function card(p, i) {
+        const photo = p.image
+          ? `<img src="${p.image}" alt="${escapeHtml(p.name)}" loading="lazy" style="object-fit:${p.fit || "cover"};object-position:${p.position || "50% 50%"}">`
+          : placeholder(p, i);
+        const link = waUrl(
+          MESSAGE.replace("{name}", p.name).replace(
+            "{price}",
+            formatPrice(p.price),
+          ),
+        );
+        return `<li class="card${i === requestedProductIndex ? " requested" : ""}" id="product-${i}">
+      <div class="photo">${photo}</div>
+      <h2 class="name">${escapeHtml(p.name)}</h2>
+      <p class="price">${formatPrice(p.price)}</p>
+      <a class="get" href="${link}" target="_blank" rel="noopener noreferrer" aria-label="Get ${escapeHtml(p.name)} on WhatsApp">${WA_ICON} Get Now</a>
+    </li>`;
+      }
+
+      // ----- Search: every word typed must appear in the phone name ("iphone 13pro", "13 pro", "iphone13pro" all work) -----
+      function matches(p, q) {
+        const words = q.toLowerCase().split(/\s+/).map(squash).filter(Boolean);
+        return words.every((w) => p._key.includes(w));
+      }
+
+      function render() {
+        const q = input.value.trim();
+        clearBtn.classList.toggle("show", q.length > 0);
+        const list = q ? PHONES.filter((p) => matches(p, q)) : [...PHONES];
+        if (requestedProductIndex >= 0) {
+          list.sort(
+            (a, b) =>
+              Number(PHONES.indexOf(b) === requestedProductIndex) -
+              Number(PHONES.indexOf(a) === requestedProductIndex),
+          );
+        }
+
+        if (list.length) {
+          grid.innerHTML = list.map((p) => card(p, PHONES.indexOf(p))).join("");
+          countEl.textContent = q
+            ? `${list.length} result${list.length > 1 ? "s" : ""} for “${q}”`
+            : `Showing all ${PHONES.length} iPhones`;
+        } else {
+          const link = waUrl(NOT_FOUND_MESSAGE.replace("{query}", q));
+          grid.innerHTML = `<li class="empty">
+        <h2>No iPhone found for “${escapeHtml(q)}”</h2>
+        <p>Check the spelling, or ask us - we may be able to get it for you.</p>
+        <a class="get" href="${link}" target="_blank" rel="noopener noreferrer">${WA_ICON} Ask on WhatsApp</a>
+      </li>`;
+          countEl.textContent = "No results";
+        }
+        chips.forEach((c) =>
+          c.el.classList.toggle("active", squash(c.value) === squash(q)),
+        );
+      }
+
+      // ----- Series chips (All, iPhone X, iPhone 11, iPhone 12 ...) built from the phone list -----
+      const seriesNames = [];
+      PHONES.forEach((p) => {
+        const m = p.name.match(/^iPhone (X|\d+)/i);
+        const s = m ? "iPhone " + m[1] : null;
+        if (s && !seriesNames.includes(s)) seriesNames.push(s);
+      });
+      const chips = [
+        { label: "All", value: "" },
+        ...seriesNames.map((s) => ({ label: s, value: s })),
+      ].map((c) => {
+        const el = document.createElement("button");
+        el.type = "button";
+        el.className = "chip";
+        el.textContent = c.label;
+        el.addEventListener("click", () => {
+          input.value = c.value;
+          render();
+        });
+        chipsEl.appendChild(el);
+        return { ...c, el };
+      });
+
+      input.addEventListener("input", render);
+      clearBtn.addEventListener("click", () => {
+        input.value = "";
+        render();
+        input.focus();
+      });
+      document.getElementById("search-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        render();
+      });
+
+      render();
+      if (requestedProductIndex >= 0) {
+        requestAnimationFrame(() => {
+          const selectedCard = document.getElementById(`product-${requestedProductIndex}`);
+          selectedCard?.scrollIntoView({ block: "start", behavior: "smooth" });
+        });
+      }
+    </script>
+  </body>
+</html>
