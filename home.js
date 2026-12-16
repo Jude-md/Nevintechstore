@@ -517,6 +517,14 @@ document.getElementById("contact-list").innerHTML = rows
         panelFailed.hidden = panel !== panelFailed;
       }
 
+      const returnUrl = new URL(window.location.href);
+      if (returnUrl.searchParams.get("message-sent") === "1") {
+        returnUrl.searchParams.delete("message-sent");
+        window.history.replaceState({}, "", returnUrl);
+        showPanel(panelSent);
+        dlg.showModal();
+      }
+
       stack
         .querySelector('[data-action="message"]')
         .addEventListener("click", () => {
@@ -547,7 +555,7 @@ document.getElementById("contact-list").innerHTML = rows
         statusEl.className = "status " + (kind || "");
       }
 
-      form.addEventListener("submit", async (e) => {
+      form.addEventListener("submit", (e) => {
         e.preventDefault();
         const data = Object.fromEntries(new FormData(form));
         if (!data.message.trim()) {
@@ -561,9 +569,6 @@ document.getElementById("contact-list").innerHTML = rows
         }
         if (data.hp_check) return;
 
-        submitBtn.disabled = true;
-        submitBtn.textContent = "Sending...";
-        setStatus("");
         const plainText = [
           data.message.trim(),
           "",
@@ -571,35 +576,39 @@ document.getElementById("contact-list").innerHTML = rows
           `Email: ${data.email.trim() || "Not provided"}`,
           `Phone: ${data.phone.trim() || "Not provided"}`,
         ].join("\n");
-        // URL-encoded data avoids the preflight caused by a cross-origin JSON request.
-        const payload = new URLSearchParams({
+        const deliveryForm = document.createElement("form");
+        deliveryForm.method = "POST";
+        deliveryForm.action = "https://formsubmit.co/" + EMAIL_TO;
+        deliveryForm.hidden = true;
+
+        const fields = {
           message: plainText,
           _subject: EMAIL_SUBJECT,
-        });
-        try {
-          const res = await fetch("https://formsubmit.co/ajax/" + EMAIL_TO, {
-            method: "POST",
-            headers: { Accept: "application/json" },
-            body: payload,
-          });
-          const out = await res.json();
-          if (
-            !res.ok ||
-            (out.success !== true && out.success !== "true")
-          ) {
-            throw new Error(out.message || "Send failed");
-          }
-          form.reset();
-          setStatus("");
-          showPanel(panelSent);
-        } catch (err) {
-          console.warn("Message not sent:", err.message);
-          failedMessage.textContent =
-            `Your message wasn't sent: ${err.message}. Your details are still here; please try again.`;
-          showPanel(panelFailed);
-        } finally {
-          submitBtn.disabled = false;
-          submitBtn.textContent = "Submit";
+        };
+        if (
+          window.location.protocol === "http:" ||
+          window.location.protocol === "https:"
+        ) {
+          const successUrl = new URL(
+            window.location.pathname,
+            window.location.origin,
+          );
+          successUrl.searchParams.set("message-sent", "1");
+          fields._next = successUrl.href;
         }
+
+        Object.entries(fields).forEach(([name, value]) => {
+          const input = document.createElement("input");
+          input.type = "hidden";
+          input.name = name;
+          input.value = value;
+          deliveryForm.appendChild(input);
+        });
+
+        document.body.appendChild(deliveryForm);
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Sending...";
+        setStatus("Connecting to the message service...");
+        HTMLFormElement.prototype.submit.call(deliveryForm);
       });
 
