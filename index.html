@@ -242,28 +242,30 @@
       <textarea id="f-message" name="message" placeholder="Write your message here..." required></textarea>
     </div>
 
-    <p class="hint">You may enter any or all of the following details if you want us to contact you.</p>
+    <p class="hint">
+      Your message will open in WhatsApp so you can send it directly. Add
+      contact details if you'd like us to reply by email or phone.
+    </p>
     <input type="text" id="f-name" name="name" placeholder="Enter your Name here" autocomplete="name">
     <input type="email" id="f-email" name="email" placeholder="Enter your email address here" autocomplete="email">
     <input type="tel" id="f-phone" name="phone" placeholder="Enter your phone here" autocomplete="tel">
     <input type="text" class="hp" id="f-hp" name="hp_check" tabindex="-1" autocomplete="off" aria-hidden="true">
 
-    <button type="submit" class="submit" id="submit">Submit</button>
+    <button type="submit" class="submit" id="submit">Continue to WhatsApp</button>
     <p class="status" id="status" role="status" aria-live="polite"></p>
   </form>
   </div>
 
-  <!-- Shown after the message is sent -->
-  <div class="sent" id="panel-sent" role="status" aria-live="polite" hidden>
-    <img class="status-image" src="Images/message-sent.jpg" alt="Sent">
-    <p>Thank you! We'll get back to you soon.</p>
-    <button type="button" class="submit" id="sent-done">Done</button>
-  </div>
-
-  <div class="sent failed" id="panel-failed" role="alert" hidden>
-    <img class="status-image" src="Images/message-failed.png" alt="Failed">
-    <p id="failed-message">Your message wasn't sent. Your details are still here; please try again.</p>
-    <button type="button" class="submit" id="failed-retry">Try Again</button>
+  <div class="sent" id="panel-whatsapp" role="status" aria-live="polite" hidden>
+    <p>Your message is ready. Open WhatsApp and tap Send to deliver it.</p>
+    <a
+      class="submit"
+      id="whatsapp-send"
+      href="#"
+      target="_blank"
+      rel="noopener noreferrer"
+    >Open WhatsApp</a>
+    <button type="button" class="submit" id="whatsapp-done">Done</button>
   </div>
 </dialog>
 

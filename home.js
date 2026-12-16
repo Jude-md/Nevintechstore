@@ -417,10 +417,6 @@ document.getElementById("contact-list").innerHTML = rows
   .map((r) => `<li>${r}</li>`)
   .join("");
 
-      // Messages from the form are sent to this email address.
-      const EMAIL_TO = "Nevintechstore@gmail.com";
-      const EMAIL_SUBJECT = "New message from the Nevin Tech Store website";
-
       // The round buttons, top to bottom.
       //   label - text shown on hover
       //   icon  - one of: instagram, snapchat, tiktok, mail, message, phone, whatsapp
@@ -507,22 +503,12 @@ document.getElementById("contact-list").innerHTML = rows
       const submitBtn = document.getElementById("submit");
 
       const panelForm = document.getElementById("panel-form");
-      const panelSent = document.getElementById("panel-sent");
-      const panelFailed = document.getElementById("panel-failed");
-      const failedMessage = document.getElementById("failed-message");
+      const panelWhatsapp = document.getElementById("panel-whatsapp");
+      const whatsappSend = document.getElementById("whatsapp-send");
 
       function showPanel(panel) {
         panelForm.hidden = panel !== panelForm;
-        panelSent.hidden = panel !== panelSent;
-        panelFailed.hidden = panel !== panelFailed;
-      }
-
-      const returnUrl = new URL(window.location.href);
-      if (returnUrl.searchParams.get("message-sent") === "1") {
-        returnUrl.searchParams.delete("message-sent");
-        window.history.replaceState({}, "", returnUrl);
-        showPanel(panelSent);
-        dlg.showModal();
+        panelWhatsapp.hidden = panel !== panelWhatsapp;
       }
 
       stack
@@ -538,14 +524,8 @@ document.getElementById("contact-list").innerHTML = rows
         .getElementById("msg-close")
         .addEventListener("click", () => dlg.close());
       document
-        .getElementById("sent-done")
+        .getElementById("whatsapp-done")
         .addEventListener("click", () => dlg.close());
-      document.getElementById("failed-retry").addEventListener("click", () => {
-        showPanel(panelForm);
-        statusEl.textContent = "Your details are still here. Please try again.";
-        statusEl.className = "status err";
-        submitBtn.focus();
-      });
       dlg.addEventListener("click", (e) => {
         if (e.target === dlg) dlg.close();
       }); // click outside to close
@@ -576,39 +556,8 @@ document.getElementById("contact-list").innerHTML = rows
           `Email: ${data.email.trim() || "Not provided"}`,
           `Phone: ${data.phone.trim() || "Not provided"}`,
         ].join("\n");
-        const deliveryForm = document.createElement("form");
-        deliveryForm.method = "POST";
-        deliveryForm.action = "https://formsubmit.co/" + EMAIL_TO;
-        deliveryForm.hidden = true;
-
-        const fields = {
-          message: plainText,
-          _subject: EMAIL_SUBJECT,
-        };
-        if (
-          window.location.protocol === "http:" ||
-          window.location.protocol === "https:"
-        ) {
-          const successUrl = new URL(
-            window.location.pathname,
-            window.location.origin,
-          );
-          successUrl.searchParams.set("message-sent", "1");
-          fields._next = successUrl.href;
-        }
-
-        Object.entries(fields).forEach(([name, value]) => {
-          const input = document.createElement("input");
-          input.type = "hidden";
-          input.name = name;
-          input.value = value;
-          deliveryForm.appendChild(input);
-        });
-
-        document.body.appendChild(deliveryForm);
-        submitBtn.disabled = true;
-        submitBtn.textContent = "Sending...";
-        setStatus("Connecting to the message service...");
-        HTMLFormElement.prototype.submit.call(deliveryForm);
+        whatsappSend.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(plainText)}`;
+        showPanel(panelWhatsapp);
+        whatsappSend.focus();
       });
 
