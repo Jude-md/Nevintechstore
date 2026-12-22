@@ -1,0 +1,910 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Samsung &amp; Google Pixel - Nevin Tech Store</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #0a1033;
+        --accent: #111111; /* buttons, underline, active chip */
+        --line: #e6e8ec;
+        --muted: #5a6078;
+        --soft: #f5f7f8;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family:
+          "Plus Jakarta Sans",
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          sans-serif;
+        color: var(--ink);
+        background: #fff;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        background: none;
+        border: 0;
+        cursor: pointer;
+      }
+
+      /* ---------- Page ---------- */
+      .catalog {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 48px 32px 64px;
+      }
+
+      .top {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 24px;
+        flex-wrap: wrap;
+      }
+      .back {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 20px;
+        color: var(--muted);
+        font-size: 14px;
+        font-weight: 700;
+        border-radius: 999px;
+        border: 2px solid black;
+        padding: 12px 16px;
+      }
+      .back:hover {
+        color: var(--ink);
+      }
+      .back svg {
+        width: 18px;
+        height: 18px;
+      }
+      .top h1 {
+        font-size: 34px;
+        font-weight: 800;
+        letter-spacing: -0.5px;
+      }
+      .top h1::after {
+        content: "";
+        display: block;
+        width: 56px;
+        height: 3px;
+        margin-top: 8px;
+        background: var(--accent);
+        border-radius: 2px;
+      }
+
+      /* ---------- Search ---------- */
+      .search {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        width: min(440px, 100%);
+        padding: 5px 5px 5px 20px;
+        background: #fff;
+        border: 2px solid var(--accent);
+        border-radius: 999px;
+      }
+      .search:focus-within {
+        box-shadow: 0 0 0 4px rgba(17, 17, 17, 0.12);
+      }
+      .search input {
+        flex: 1;
+        min-width: 0;
+        border: 0;
+        outline: 0;
+        background: none;
+        font: inherit;
+        font-size: 16px;
+        font-weight: 500;
+        color: var(--ink);
+        padding: 10px 0;
+      }
+      .search input::placeholder {
+        color: #7a8096;
+      }
+      .search input::-webkit-search-cancel-button {
+        display: none;
+      }
+      .clear {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        display: none;
+        place-items: center;
+        color: var(--muted);
+      }
+      .clear:hover {
+        background: var(--soft);
+      }
+      .clear.show {
+        display: grid;
+      }
+      .clear svg {
+        width: 16px;
+        height: 16px;
+      }
+      .go {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: var(--accent);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+      }
+      .go svg {
+        width: 20px;
+        height: 20px;
+      }
+
+      /* ---------- Chips ---------- */
+      .chips {
+        display: flex;
+        gap: 8px;
+        margin-top: 22px;
+        overflow-x: auto;
+        padding-bottom: 4px;
+        scrollbar-width: thin;
+      }
+      .chips + .chips {
+        margin-top: 10px;
+      }
+      .chip {
+        flex-shrink: 0;
+        padding: 9px 18px;
+        border: 1.5px solid var(--line);
+        border-radius: 999px;
+        font-size: 14px;
+        font-weight: 700;
+        background: #fff;
+        transition:
+          background 0.15s,
+          color 0.15s,
+          border-color 0.15s;
+      }
+      .chip:hover {
+        border-color: var(--accent);
+      }
+      .chip.active {
+        background: var(--accent);
+        color: #fff;
+        border-color: var(--accent);
+      }
+      .chips.series .chip {
+        padding: 7px 14px;
+        font-size: 13px;
+      }
+
+      .count {
+        margin-top: 18px;
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--muted);
+        min-height: 22px;
+      }
+
+      /* ---------- Cards ---------- */
+      .grid {
+        margin-top: 18px;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+        list-style: none;
+      }
+
+      .card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 14px 14px 20px;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+        scroll-margin-top: 24px;
+      }
+      .card.requested {
+        border: 2px solid var(--blue, #0a4fe0);
+        box-shadow: 0 14px 34px rgba(10, 79, 224, 0.16);
+      }
+      .card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 14px 30px rgba(10, 16, 51, 0.1);
+      }
+
+      .photo {
+        width: 100%;
+        aspect-ratio: 4 / 5;
+        border-radius: 14px;
+        overflow: hidden;
+        background: #fff;
+      }
+      .photo img,
+      .photo svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+
+      .name {
+        margin-top: 14px;
+        font-size: 17px;
+        font-weight: 700;
+        line-height: 1.3;
+      }
+      .price {
+        margin-top: 6px;
+        margin-bottom: 16px;
+        font-size: 22px;
+        font-weight: 800;
+      }
+
+      .get {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin-top: auto;
+        padding: 12px 30px; /* margin-top:auto keeps every Get Now button on the same line */
+        background: var(--accent);
+        color: #fff;
+        border-radius: 999px;
+        font-size: 16px;
+        font-weight: 700;
+        transition:
+          transform 0.15s,
+          box-shadow 0.15s;
+      }
+      .get:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+      }
+      .get svg {
+        width: 19px;
+        height: 19px;
+      }
+
+      a:focus-visible,
+      button:focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 3px;
+      }
+
+      /* ---------- Empty state ---------- */
+      .empty {
+        grid-column: 1 / -1;
+        text-align: center;
+        padding: 56px 16px;
+        background: var(--soft);
+        border-radius: 22px;
+      }
+      .empty h2 {
+        font-size: 22px;
+        font-weight: 800;
+      }
+      .empty p {
+        margin-top: 8px;
+        color: var(--muted);
+        font-size: 16px;
+      }
+      .empty .get {
+        margin-top: 20px;
+      }
+
+      /* ---------- Responsive ---------- */
+      @media (max-width: 1100px) {
+        .grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+      @media (max-width: 800px) {
+        .grid {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 12px;
+        }
+        .catalog {
+          padding: 32px 16px 48px;
+        }
+      }
+      @media (max-width: 420px) {
+        .name {
+          font-size: 15px;
+        }
+        .price {
+          font-size: 19px;
+          margin-bottom: 12px;
+        }
+        .get {
+          padding: 11px 20px;
+          font-size: 15px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="catalog" id="samsung-pixel">
+      <a class="back" href="index.html">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="m15 18-6-6 6-6" />
+          <path d="M20 12H9" />
+        </svg>
+        Back
+      </a>
+      <div class="top">
+        <h1>Samsung &amp; Google Pixel</h1>
+        <form class="search" id="search-form" role="search">
+          <input
+            type="search"
+            id="q"
+            placeholder="Search phones, e.g. S23 Ultra or Pixel 7"
+            aria-label="Search Samsung and Pixel phones"
+            autocomplete="off"
+          />
+          <button
+            type="button"
+            class="clear"
+            id="clear"
+            aria-label="Clear search"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.6"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M6 6l12 12M18 6 6 18" />
+            </svg>
+          </button>
+          <button type="submit" class="go" aria-label="Search">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.6"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+          </button>
+        </form>
+      </div>
+
+      <div class="chips" id="brand-chips" aria-label="Filter by brand"></div>
+      <div
+        class="chips series"
+        id="series-chips"
+        aria-label="Filter by series"
+      ></div>
+      <p class="count" id="count" aria-live="polite"></p>
+      <ul class="grid" id="grid"></ul>
+    </main>
+
+    <script>
+      /* =====================================================================
+       EDIT THIS BLOCK ONLY - everything below it just builds the page.
+       ===================================================================== */
+
+      // WhatsApp number: country code + number, digits only.
+      const WHATSAPP_NUMBER = "2347049392495";
+
+      // Message sent when someone taps "Get Now". {name} and {price} fill in automatically.
+      const MESSAGE =
+        "Good day, I need you to fetch the information about the {name} ({price}).";
+
+      // Message sent when a search finds nothing. {query} is what they typed.
+      const NOT_FOUND_MESSAGE = "Good day, do you have {query} available?";
+
+      const CURRENCY = "₦";
+
+      // PHOTOS: just drop a photo in the images/ folder named after the phone and it appears
+      // automatically. The file name is the phone name in lowercase with dashes, e.g.
+      //   "Samsung Galaxy S23 Ultra 256GB"  ->  images/samsung-galaxy-s23-ultra-256gb.jpg
+      //   "Samsung Galaxy S22+ 256GB"       ->  images/samsung-galaxy-s22-plus-256gb.jpg
+      //   "Google Pixel 7 Pro 128GB"        ->  images/google-pixel-7-pro-128gb.jpg
+      // (images/README.txt in the zip lists the file name for every phone.)
+      // Phones with no photo yet show a drawn placeholder phone.
+      const AUTO_IMAGES = false; // set to true if you want to use automatic photos instead of the drawn placeholders
+      const IMAGE_FOLDER = "images/";
+      const IMAGE_EXTENSION = ".jpg";
+      const DEFAULT_FIT = "contain"; // "contain" = show the whole photo, "cover" = fill the box and crop
+
+      // One object per phone. To add a phone, copy a line and change it.
+      //   name     - shown on the card, used by search, and sent in the WhatsApp message.
+      //              Keep the storage (e.g. 128GB) at the end.
+      //   price    - number only, no commas (480000 shows as ₦480,000)
+      //   image    - OPTIONAL: use a different photo path than the automatic one
+      //   fit      - OPTIONAL: "contain" or "cover" for this phone only
+      //   position - OPTIONAL: which part to keep when fit is "cover", e.g. "50% 40%"
+      const PHONES = [
+        // ---- Samsung Galaxy S ----
+        {
+          name: "Samsung Galaxy S7 32GB",
+          price: 55000,
+          image: "Images/samsung S7.jpg",
+          fit: "contain",
+          position: "50% 62%",
+        },
+        {
+          name: "Samsung Galaxy S8 64GB",
+          price: 65000,
+          image: "Images/Samsung 8.jpg",
+          fit: "contain",
+          position: "50% 62%",
+        },
+        {
+          name: "Samsung Galaxy S9+ 64GB",
+          price: 95000,
+          image: "Images/Samsung S9+.jpg",
+          fit: "contain",
+          position: "50% 62%",
+        },
+        {
+          name: "Samsung Galaxy S10e 128GB",
+          price: 120000,
+          image: "Images/Samsung 10e.jpg",
+          fit: "contain",
+          position: "50% 62%",
+        },
+        {
+          name: "Samsung Galaxy S10 128GB",
+          price: 140000,
+          image: "Images/Samsung S10.jpg",
+          fit: "contain",
+          position: "50% 62%",
+        },
+        {
+          name: "Samsung Galaxy S20 128GB",
+          price: 200000,
+          image: "Images/Samsung S20.jpg",
+          fit: "contain",
+          position: "50% 62%",
+        },
+        {
+          name: "Samsung Galaxy S20 Ultra 128GB",
+          price: 280000,
+          image: "Images/Samsung S20.jpg",
+          fit: "contain",
+          position: "50% 62%",
+        },
+        {
+          name: "Samsung Galaxy S20 FE 128GB",
+          price: 220000,
+          image: "Images/Samsung S20 FE.jpg",
+          fit: "contain",
+          position: "50% 62%",
+        },
+        {
+          name: "Samsung Galaxy S21+ 128GB",
+          price: 300000,
+          image: "Images/Samsung S21plus.jpg",
+          fit: "contain",
+          position: "50% 62%",
+        },
+        {
+          name: "Samsung Galaxy S21+ 128GB",
+          price: 300000,
+          image: "Images/Samsung S21plus.jpg",
+          fit: "contain",
+          position: "50% 62%",
+        },
+        {
+          name: "Samsung Galaxy S21 Ultra 256GB",
+          price: 380000,
+          image: "Images/Samsung S21 ultra.jpg",
+          fit: "contain",
+          position: "50% 62%",
+        },
+        {
+          name: "Samsung Galaxy S22  256GB",
+          price: 330000,
+          image: "Images/Samsung S22.webp",
+          fit: "contain",
+          position: "50% 62%",
+        },
+        {
+          name: "Samsung Galaxy S22 Ultra 256GB",
+          price: 480000,
+          image: "Images/Samsung S22ultra.jpg",
+          fit: "contain",
+          position: "50% 62%",
+        },
+        {
+          name: "Samsung Galaxy S23  256GB",
+          price: 650000,
+          image: "Images/Samsung S23.webp",
+          fit: "contain",
+          position: "50% 62%",
+        },
+        {
+          name: "Samsung Galaxy S23 Ultra 256GB",
+          price: 650000,
+          image: "Images/Samsung S23ultra.jpg",
+          fit: "contain",
+          position: "50% 62%",
+        },
+        {
+          name: "Samsung Galaxy S24 Ultra 256GB",
+          price: 900000,
+          image: "Images/Samsung S24ultra.jpg",
+          fit: "contain",
+          position: "50% 62%",
+        },
+        {
+          name: "Samsung Galaxy S25 Ultra 256GB",
+          price: 1200000,
+          image: "Images/Samsung S25ulta.jpg",
+          fit: "contain",
+          position: "50% 62%",
+        },
+        {
+          name: "Samsung Galaxy S26 Ultra 256GB",
+          price: 1400000,
+          image: "Images/Samsung S26ultra.webp",
+          fit: "contain",
+          position: "50% 62%",
+        },
+
+        // ---- Google Pixel ----
+        // {
+        //   name: "Google Pixel 7 128GB",
+        //   price: 340000,
+        // },
+        // {
+        //   name: "Google Pixel 7 256GB",
+        //   price: 360000,
+        // },
+        {
+          name: "Google Pixel 7 Pro 128GB",
+          price: 390000,
+          image: "Images/Pixel 7 pro.jpeg",
+          fit: "contain",
+          position: "50% 62%",
+        },
+        {
+          name: "Google Pixel 8 128GB",
+          price: 370000,
+          image: "Images/Pixel VIII.jpg",
+          fit: "contain",
+          position: "50% 62%",
+        },
+        // {
+        //   name: "Google Pixel 8 Pro 128GB",
+        //   price: 490000,
+        // },
+        // {
+        //   name: "Google Pixel 9 128GB",
+        //   price: 590000,
+        // },
+        {
+          name: "Google Pixel 9 Pro 128GB",
+          price: 685000,
+          image: "Images/Pixel IX.jpg",
+          fit: "contain",
+          position: "50% 62%",
+        },
+        // {
+        //   name: "Google Pixel 9 Pro 256GB",
+        //   price: 770000,
+        // },
+        // {
+        //   name: "Google Pixel 9 Pro XL 128GB",
+        //   price: 750000,
+        // },
+        // {
+        //   name: "Google Pixel 9 Pro XL 256GB",
+        //   price: 805000,
+        // },
+        // {
+        //   name: "Google Pixel 10 128GB eSIM",
+        //   price: 660000,
+        // },
+        {
+          name: "Google Pixel 10 Pro 256GB eSIM",
+          price: 865000,
+          image: "Images/Pixel x.jpeg",
+          fit: "contain",
+          position: "50% 62%",
+        },
+        {
+          name: "Google Pixel 10 Pro XL 256GB eSIM",
+          price: 990000,
+          image: "Images/Google Pixel 10 Pro XL 256GB eSIM.jpg",
+          fit: "contain",
+          position: "50% 62%",
+        },
+      ];
+
+      /* ===================== end of editable block ===================== */
+
+      const WA_ICON =
+        '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.9L2 22l5.25-1.38A9.9 9.9 0 1 0 12.04 2Zm0 18.1c-1.5 0-2.9-.4-4.1-1.1l-.3-.18-3.1.82.83-3.03-.2-.31a8.1 8.1 0 1 1 6.87 3.8Zm4.45-6.06c-.24-.12-1.44-.71-1.66-.79-.22-.08-.39-.12-.55.12-.16.24-.63.79-.77.95-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.55-1.32-.75-1.8-.2-.47-.4-.41-.55-.42h-.47c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.12 3.64.58.25 1.03.4 1.38.51.58.18 1.1.16 1.52.1.46-.07 1.44-.59 1.64-1.16.2-.57.2-1.06.14-1.16-.06-.1-.22-.16-.46-.28Z"/></svg>';
+
+      const grid = document.getElementById("grid");
+      const input = document.getElementById("q");
+      const clearBtn = document.getElementById("clear");
+      const countEl = document.getElementById("count");
+      const brandChipsEl = document.getElementById("brand-chips");
+      const seriesChipsEl = document.getElementById("series-chips");
+
+      const formatPrice = (n) => CURRENCY + n.toLocaleString("en-NG");
+      const waUrl = (text) =>
+        "https://wa.me/" +
+        WHATSAPP_NUMBER +
+        "?text=" +
+        encodeURIComponent(text);
+      const escapeHtml = (s) =>
+        s.replace(
+          /[&<>"]/g,
+          (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c],
+        );
+      // "S22+" -> "s22plus", "Galaxy S23 Ultra" -> "galaxys23ultra"
+      const squash = (s) =>
+        s
+          .toLowerCase()
+          .replace(/\+/g, " plus ")
+          .replace(/[^a-z0-9]/g, "");
+      const slug = (s) =>
+        s
+          .toLowerCase()
+          .replace(/\+/g, " plus ")
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/^-|-$/g, "");
+
+      // Work out brand, series and searchable text for every phone
+      PHONES.forEach((p) => {
+        const m = p.name.match(/^(.*?)\s+(\d+\s?(?:GB|TB))$/i); // split "Samsung Galaxy S23 128GB" -> model + storage
+        p._key = squash(m ? m[1] : p.name);
+        p._storage = m ? squash(m[2]) : "";
+        p.brand = /pixel/i.test(p.name) ? "Pixel" : "Samsung";
+        const s =
+          p.name.match(/Galaxy S(\d+)/i) || p.name.match(/Pixel (\d+)/i);
+        p.series = s ? (p.brand === "Pixel" ? "Pixel " : "S") + s[1] : "";
+      });
+      const requestedProduct = new URLSearchParams(location.search).get(
+        "product",
+      );
+      const requestedProductIndex = requestedProduct
+        ? PHONES.findIndex((p) => squash(p.name) === squash(requestedProduct))
+        : -1;
+
+      // ----- Search: every word typed must appear in the phone name ("s23 ultra", "s23ultra", "pixel 7 pro" all work) -----
+      function matches(p, q) {
+        return q
+          .split(/\s+/)
+          .map(squash)
+          .filter(Boolean)
+          .every(
+            (w) =>
+              p._key.includes(w) ||
+              w === p._storage ||
+              w === p._storage.replace(/gb|tb/, ""),
+          );
+      }
+
+      // ----- Placeholder art for phones that have no photo yet -----
+      const PALETTE = [
+        ["#d9d9de", "#7a8cf0"],
+        ["#f3d6dc", "#e0689a"],
+        ["#3b3f4a", "#5b5fe0"],
+        ["#cfd8e6", "#3a78f0"],
+        ["#bfd8c6", "#2f9e6e"],
+      ];
+      function lensCount(p) {
+        if (/ultra/i.test(p.name)) return 4;
+        const n = +(p.name.match(/S(\d+)/i) || [0, 20])[1];
+        if (n <= 8) return 1;
+        if (n === 9) return /\+/.test(p.name) ? 2 : 1;
+        return 3;
+      }
+      function placeholder(p, i) {
+        const [c1, c2] = PALETTE[i % PALETTE.length];
+        let cam;
+        if (p.brand === "Pixel") {
+          const n = +(p.name.match(/Pixel (\d+)/) || [0, 8])[1];
+          cam =
+            n >= 9
+              ? '<rect x="20" y="26" width="58" height="22" rx="11" fill="#000" opacity=".3"/><g fill="#1a1c2a"><circle cx="34" cy="37" r="6"/><circle cx="52" cy="37" r="6"/><circle cx="67" cy="37" r="3"/></g>'
+              : '<rect x="14" y="28" width="74" height="20" fill="#000" opacity=".3"/><g fill="#1a1c2a"><circle cx="34" cy="38" r="6"/><circle cx="52" cy="38" r="6"/></g>';
+        } else {
+          const n = lensCount(p);
+          cam =
+            '<g fill="#1a1c2a">' +
+            Array.from(
+              { length: n },
+              (_, k) => `<circle cx="28" cy="${30 + k * 15}" r="5.5"/>`,
+            ).join("") +
+            "</g>";
+        }
+        return `<svg viewBox="0 0 160 190" role="img" aria-label="${escapeHtml(p.name)}">
+        <defs><linearGradient id="g${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c2}"/><stop offset="1" stop-color="#0b1a5c"/></linearGradient></defs>
+        <rect x="14" y="14" width="74" height="164" rx="11" fill="${c1}"/>
+        ${cam}
+        <rect x="64" y="8" width="80" height="170" rx="12" fill="#0f1115"/>
+        <rect x="68" y="12" width="72" height="162" rx="9" fill="url(#g${i})"/>
+        <circle cx="104" cy="20" r="3.5" fill="#0f1115"/>
+      </svg>`;
+      }
+
+      function card(p, i) {
+        const src =
+          p.image ||
+          (AUTO_IMAGES ? IMAGE_FOLDER + slug(p.name) + IMAGE_EXTENSION : "");
+        const photo = src
+          ? `<img data-i="${i}" src="${src}" alt="${escapeHtml(p.name)}" loading="lazy" style="object-fit:${p.fit || DEFAULT_FIT};object-position:${p.position || "50% 50%"}">`
+          : placeholder(p, i);
+        const link = waUrl(
+          MESSAGE.replace("{name}", p.name).replace(
+            "{price}",
+            formatPrice(p.price),
+          ),
+        );
+        return `<li class="card${i === requestedProductIndex ? " requested" : ""}" id="product-${i}">
+        <div class="photo">${photo}</div>
+        <h2 class="name">${escapeHtml(p.name)}</h2>
+        <p class="price">${formatPrice(p.price)}</p>
+        <a class="get" href="${link}" target="_blank" rel="noopener noreferrer" aria-label="Get ${escapeHtml(p.name)} on WhatsApp">${WA_ICON} Get Now</a>
+      </li>`;
+      }
+
+      // ----- Brand + series filters -----
+      const state = { brand: "", series: "" };
+
+      function renderChips() {
+        const chip = (label, attrs, active) =>
+          `<button type="button" class="chip${active ? " active" : ""}" ${attrs}>${label}</button>`;
+        brandChipsEl.innerHTML =
+          chip("All", 'data-brand=""', !state.brand) +
+          chip("Samsung", 'data-brand="Samsung"', state.brand === "Samsung") +
+          chip("Google Pixel", 'data-brand="Pixel"', state.brand === "Pixel");
+
+        const series = [];
+        PHONES.forEach((p) => {
+          if (p.brand === state.brand && p.series && !series.includes(p.series))
+            series.push(p.series);
+        });
+        seriesChipsEl.innerHTML = state.brand
+          ? series
+              .map((s) => chip(s, `data-series="${s}"`, state.series === s))
+              .join("")
+          : "";
+        seriesChipsEl.style.display = state.brand ? "" : "none";
+      }
+
+      brandChipsEl.addEventListener("click", (e) => {
+        const b = e.target.closest("[data-brand]");
+        if (!b) return;
+        state.brand = b.dataset.brand;
+        state.series = "";
+        if (!state.brand) input.value = ""; // "All" also clears the search box
+        render();
+      });
+      seriesChipsEl.addEventListener("click", (e) => {
+        const b = e.target.closest("[data-series]");
+        if (!b) return;
+        state.series =
+          state.series === b.dataset.series ? "" : b.dataset.series; // tap again to un-select
+        render();
+      });
+
+      function render() {
+        const q = input.value.trim();
+        clearBtn.classList.toggle("show", q.length > 0);
+        const list = PHONES.filter(
+          (p) =>
+            (!state.brand || p.brand === state.brand) &&
+            (!state.series || p.series === state.series) &&
+            (!q || matches(p, q)),
+        );
+        if (requestedProductIndex >= 0) {
+          list.sort(
+            (a, b) =>
+              Number(PHONES.indexOf(b) === requestedProductIndex) -
+              Number(PHONES.indexOf(a) === requestedProductIndex),
+          );
+        }
+
+        if (list.length) {
+          grid.innerHTML = list.map((p) => card(p, PHONES.indexOf(p))).join("");
+          // if a photo file is missing, swap in the drawn placeholder
+          grid.querySelectorAll("img[data-i]").forEach((img) =>
+            img.addEventListener(
+              "error",
+              () => {
+                const i = +img.dataset.i;
+                img.parentElement.innerHTML = placeholder(PHONES[i], i);
+              },
+              { once: true },
+            ),
+          );
+          const filters = [
+            state.series ||
+              (state.brand === "Samsung" && "Samsung") ||
+              (state.brand === "Pixel" && "Google Pixel"),
+            q && `“${q}”`,
+          ]
+            .filter(Boolean)
+            .join(" · ");
+          countEl.textContent = filters
+            ? `${list.length} result${list.length > 1 ? "s" : ""} for ${filters}`
+            : `Showing all ${PHONES.length} phones`;
+        } else {
+          const what =
+            q ||
+            state.series ||
+            (state.brand === "Pixel" ? "Google Pixel" : state.brand) ||
+            "this phone";
+          grid.innerHTML = `<li class="empty">
+          <h2>No phone found for “${escapeHtml(what)}”</h2>
+          <p>Check the spelling, or ask us - we may be able to get it for you.</p>
+          <a class="get" href="${waUrl(NOT_FOUND_MESSAGE.replace("{query}", what))}" target="_blank" rel="noopener noreferrer">${WA_ICON} Ask on WhatsApp</a>
+        </li>`;
+          countEl.textContent = "No results";
+        }
+        renderChips();
+      }
+
+      input.addEventListener("input", render);
+      clearBtn.addEventListener("click", () => {
+        input.value = "";
+        render();
+        input.focus();
+      });
+      document.getElementById("search-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        render();
+      });
+
+      render();
+      if (requestedProductIndex >= 0) {
+        requestAnimationFrame(() => {
+          const selectedCard = document.getElementById(
+            `product-${requestedProductIndex}`,
+          );
+          selectedCard?.scrollIntoView({ block: "start", behavior: "smooth" });
+        });
+      }
+    </script>
+  </body>
+</html>

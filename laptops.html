@@ -1,0 +1,793 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Laptops - Nevin Tech Store</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #0a1033;
+        --accent: #111111; /* buttons, underline, active chip */
+        --line: #e6e8ec;
+        --muted: #5a6078;
+        --soft: #f5f7f8;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family:
+          "Plus Jakarta Sans",
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          sans-serif;
+        color: var(--ink);
+        background: #fff;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        background: none;
+        border: 0;
+        cursor: pointer;
+      }
+
+      /* ---------- Page ---------- */
+      .catalog {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 48px 32px 64px;
+      }
+
+      .top {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 24px;
+        flex-wrap: wrap;
+      }
+      .back {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 20px;
+        color: var(--muted);
+        font-size: 14px;
+        font-weight: 700;
+        border-radius: 999px;
+        border: 2px solid black;
+        padding: 12px 16px;
+      }
+      .back:hover {
+        color: var(--ink);
+      }
+      .back svg {
+        width: 18px;
+        height: 18px;
+      }
+      .top h1 {
+        font-size: 34px;
+        font-weight: 800;
+        letter-spacing: -0.5px;
+      }
+      .top h1::after {
+        content: "";
+        display: block;
+        width: 56px;
+        height: 3px;
+        margin-top: 8px;
+        background: var(--accent);
+        border-radius: 2px;
+      }
+
+      /* ---------- Search ---------- */
+      .search {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        width: min(440px, 100%);
+        padding: 5px 5px 5px 20px;
+        background: #fff;
+        border: 2px solid var(--accent);
+        border-radius: 999px;
+      }
+      .search:focus-within {
+        box-shadow: 0 0 0 4px rgba(17, 17, 17, 0.12);
+      }
+      .search input {
+        flex: 1;
+        min-width: 0;
+        border: 0;
+        outline: 0;
+        background: none;
+        font: inherit;
+        font-size: 16px;
+        font-weight: 500;
+        color: var(--ink);
+        padding: 10px 0;
+      }
+      .search input::placeholder {
+        color: #7a8096;
+      }
+      .search input::-webkit-search-cancel-button {
+        display: none;
+      }
+      .clear {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        display: none;
+        place-items: center;
+        color: var(--muted);
+      }
+      .clear:hover {
+        background: var(--soft);
+      }
+      .clear.show {
+        display: grid;
+      }
+      .clear svg {
+        width: 16px;
+        height: 16px;
+      }
+      .go {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: var(--accent);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+      }
+      .go svg {
+        width: 20px;
+        height: 20px;
+      }
+
+      /* ---------- Brand chips ---------- */
+      .chips {
+        display: flex;
+        gap: 8px;
+        margin-top: 22px;
+        overflow-x: auto;
+        padding-bottom: 4px;
+        scrollbar-width: thin;
+      }
+      .chip {
+        flex-shrink: 0;
+        padding: 9px 18px;
+        border: 1.5px solid var(--line);
+        border-radius: 999px;
+        font-size: 14px;
+        font-weight: 700;
+        background: #fff;
+        transition:
+          background 0.15s,
+          color 0.15s,
+          border-color 0.15s;
+      }
+      .chip:hover {
+        border-color: var(--accent);
+      }
+      .chip.active {
+        background: var(--accent);
+        color: #fff;
+        border-color: var(--accent);
+      }
+
+      .count {
+        margin-top: 18px;
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--muted);
+        min-height: 22px;
+      }
+
+      /* ---------- Cards ---------- */
+      .grid {
+        margin-top: 18px;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+        list-style: none;
+      }
+
+      .card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 14px 14px 20px;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+        scroll-margin-top: 24px;
+      }
+      .card.requested {
+        border: 2px solid var(--blue, #0a4fe0);
+        box-shadow: 0 14px 34px rgba(10,79,224,.16);
+      }
+      .card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 14px 30px rgba(10, 16, 51, 0.1);
+      }
+
+      /* Laptops are wide, so the photo box is 4:3 instead of the 4:5 used for phones. */
+      .photo {
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        border-radius: 14px;
+        overflow: hidden;
+        background: #fff;
+      }
+      .photo img,
+      .photo svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+
+      .name {
+        margin-top: 14px;
+        font-size: 17px;
+        font-weight: 700;
+        line-height: 1.3;
+      }
+      .specs {
+        margin-top: 6px;
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 1.4;
+        color: var(--muted);
+      }
+      .price {
+        margin-top: 10px;
+        margin-bottom: 16px;
+        font-size: 22px;
+        font-weight: 800;
+      }
+
+      .get {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin-top: auto;
+        padding: 12px 30px; /* margin-top:auto keeps every Get Now button on the same line */
+        background: var(--accent);
+        color: #fff;
+        border-radius: 999px;
+        font-size: 16px;
+        font-weight: 700;
+        transition:
+          transform 0.15s,
+          box-shadow 0.15s;
+      }
+      .get:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+      }
+      .get svg {
+        width: 19px;
+        height: 19px;
+      }
+
+      a:focus-visible,
+      button:focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 3px;
+      }
+
+      /* ---------- Empty state ---------- */
+      .empty {
+        grid-column: 1 / -1;
+        text-align: center;
+        padding: 56px 16px;
+        background: var(--soft);
+        border-radius: 22px;
+      }
+      .empty h2 {
+        font-size: 22px;
+        font-weight: 800;
+      }
+      .empty p {
+        margin-top: 8px;
+        color: var(--muted);
+        font-size: 16px;
+      }
+      .empty .get {
+        margin-top: 20px;
+      }
+
+      /* ---------- Responsive ---------- */
+      @media (max-width: 1100px) {
+        .grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+      @media (max-width: 800px) {
+        .grid {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 12px;
+        }
+        .catalog {
+          padding: 32px 16px 48px;
+        }
+      }
+      @media (max-width: 420px) {
+        .name {
+          font-size: 15px;
+        }
+        .specs {
+          font-size: 13px;
+        }
+        .price {
+          font-size: 19px;
+          margin-bottom: 12px;
+        }
+        .get {
+          padding: 11px 20px;
+          font-size: 15px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="catalog" id="laptops">
+      <a class="back" href="index.html">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="m15 18-6-6 6-6" />
+          <path d="M20 12H9" />
+        </svg>
+        Back
+      </a>
+      <div class="top">
+        <h1>Laptops</h1>
+        <form class="search" id="search-form" role="search">
+          <input
+            type="search"
+            id="q"
+            placeholder="Search laptops, e.g. EliteBook or MacBook Air"
+            aria-label="Search laptops"
+            autocomplete="off"
+          />
+          <button
+            type="button"
+            class="clear"
+            id="clear"
+            aria-label="Clear search"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.6"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M6 6l12 12M18 6 6 18" />
+            </svg>
+          </button>
+          <button type="submit" class="go" aria-label="Search">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.6"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+          </button>
+        </form>
+      </div>
+
+      <div class="chips" id="chips" aria-label="Filter by brand"></div>
+      <p class="count" id="count" aria-live="polite"></p>
+      <ul class="grid" id="grid"></ul>
+    </main>
+
+    <script>
+      /* =====================================================================
+     EDIT THIS BLOCK ONLY - everything below it just builds the page.
+     ===================================================================== */
+
+      // WhatsApp number: country code + number, digits only.
+      const WHATSAPP_NUMBER = "2347049392495";
+
+      // Message sent when someone taps "Get Now". {name}, {specs} and {price} fill in automatically.
+      const MESSAGE =
+        "Good day, I need you to fetch the information about the {name} ({specs}) - {price}.";
+
+      // Message sent when a search finds nothing. {query} is what they typed.
+      const NOT_FOUND_MESSAGE = "Good day, do you have {query} available?";
+
+      const CURRENCY = "₦";
+
+      // PHOTOS: just drop a photo in the images/ folder named after the laptop and it appears
+      // automatically. The file name is the laptop name in lowercase with dashes, e.g.
+      //   "HP EliteBook 840 G8"                ->  images/hp-elitebook-840-g8.jpg
+      //   "Apple MacBook Air 13-inch (M5)"     ->  images/apple-macbook-air-13-inch-m5.jpg
+      // (images/README.txt in the zip lists the file name for every laptop.)
+      // Laptops with no photo yet show a drawn placeholder laptop.
+      const AUTO_IMAGES = true;
+      const IMAGE_FOLDER = "images/";
+      const IMAGE_EXTENSION = ".jpg";
+      const DEFAULT_FIT = "contain"; // "contain" = show the whole photo, "cover" = fill the box and crop
+
+      // One object per laptop. To add a laptop, copy a line and change it.
+      //   brand    - the filter button it appears under (same spelling on every line of that brand)
+      //   name     - shown on the card and used by search
+      //   specs    - the line under the name (processor, memory, storage) - set this to match your stock
+      //   price    - number only, no commas (650000 shows as ₦650,000)
+      //   image    - OPTIONAL: use a different photo path than the automatic one
+      //   fit      - OPTIONAL: "contain" or "cover" for this laptop only
+      const LAPTOPS = [
+        // ---- HP ----
+        {
+          brand: "HP",
+          image: "Images/HP EliteBook 840 G8.webp",
+          name: "HP EliteBook 840 G8",
+          specs: "Core i5 · 16GB RAM · 512GB SSD",
+          price: 650000,
+          fit: "contain",
+          position: "50% 62%",
+        },
+        {
+          brand: "HP",
+          name: "HP ProBook 450 G9",
+          specs: "Core i5 · 8GB RAM · 256GB SSD",
+          price: 520000,
+          image: "Images/HP ProBook 450 G9.webp",
+          fit: "contain",
+        },
+        {
+          brand: "HP",
+          name: "HP Pavilion 15",
+          specs: "Core i5 · 8GB RAM · 512GB SSD",
+          price: 480000,
+          image: "Images/HP Pavilion 15.jpg",
+          fit: "contain",
+        },
+        {
+          brand: "HP",
+          name: "HP Spectre x360 14",
+          specs: "Core i7 · 16GB RAM · 512GB SSD",
+          price: 1150000,
+          image: "Images/HP Spectre x360 14.jpg",
+          fit: "contain",
+        },
+
+        // ---- Dell ----
+        {
+          brand: "Dell",
+          name: "Dell Latitude 7420",
+          specs: "Core i7 · 16GB RAM · 512GB SSD",
+          price: 600000,
+          image: "Images/Dell Latitude 7420.jpg",
+          fit: "contain",
+        },
+        {
+          brand: "Dell",
+          name: "Dell Latitude 5420",
+          specs: "Core i5 · 8GB RAM · 256GB SSD",
+          price: 450000,
+          image: "Images/Dell Latitude 5420.webp",
+          fit: "contain",
+        },
+        {
+          brand: "Dell",
+          name: "Dell XPS 13 9310",
+          specs: "Core i7 · 16GB RAM · 512GB SSD",
+          price: 750000,
+          image: "Images/Dell XPS 13 9310.jpeg",
+          fit: "contain",
+        },
+        {
+          brand: "Dell",
+          name: "Dell Inspiron 15 3520",
+          specs: "Core i5 · 8GB RAM · 512GB SSD",
+          price: 480000,
+          image: "Images/Dell Inspiron 15 3520.jpg",
+          fit: "contain",
+        },
+
+        // ---- Lenovo ThinkPad ----
+        {
+          brand: "Lenovo ThinkPad",
+          name: "Lenovo ThinkPad T14 Gen 3",
+          specs: "Core i5 · 16GB RAM · 512GB SSD",
+          price: 650000,
+          image: "Images/Lenovo ThinkPad T14 Gen 3.jpg",
+          fit: "contain",
+        },
+        {
+          brand: "Lenovo ThinkPad",
+          name: "Lenovo ThinkPad X1 Carbon Gen 9",
+          specs: "Core i7 · 16GB RAM · 512GB SSD",
+          price: 850000,
+          image: "Images/Lenovo ThinkPad X1 Carbon Gen 9.webp",
+          fit: "contain",
+        },
+        {
+          brand: "Lenovo ThinkPad",
+          name: "Lenovo ThinkPad L14 Gen 3",
+          specs: "Core i5 · 8GB RAM · 256GB SSD",
+          price: 450000,
+          image: "Images/Lenovo ThinkPad L14 Gen 3.jpg",
+          fit: "contain",
+        },
+        {
+          brand: "Lenovo ThinkPad",
+          name: "Lenovo ThinkPad E14 Gen 4",
+          specs: "Core i5 · 8GB RAM · 512GB SSD",
+          price: 520000,
+          image: "Images/Lenovo ThinkPad E14 Gen 4.webp",
+          fit: "contain",
+        },
+          {
+          brand: "Lenovo ThinkPad",
+          name: "Laptop Lenovo ThinkPad T480 8GB ",
+          specs: "Intel Core i7 SSD 256GB",
+          price: 270000,
+          image: "Images/lenovo thinkpad t480.webp",
+          fit: "contain",
+        },
+
+        // ---- Apple MacBook ----
+        {
+          brand: "Apple MacBook",
+          name: "Apple MacBook Air 13-inch (M1)",
+          specs: "Apple M1 chip · 8GB RAM · 256GB SSD",
+          price: 850000,
+          image: "Images/Apple MacBook Air 13-inch (M1).webp",
+          fit: "contain",
+        },
+        {
+          brand: "Apple MacBook",
+          name: "Apple MacBook Air 13-inch (M2)",
+          specs: "Apple M2 chip · 8GB RAM · 256GB SSD",
+          price: 1100000,
+          image: "Images/Apple MacBook Air 13-inch (M2).jpg",
+          fit: "contain",
+        },
+        {
+          brand: "Apple MacBook",
+          name: "Apple MacBook Air 13-inch (M5)",
+          specs: "Apple M5 chip · 512GB SSD",
+          price: 1700000,
+          image: "Images/Apple MacBook Air 13-inch (M5).webp",
+          fit: "contain",
+        },
+        {
+          brand: "Apple MacBook",
+          name: "Apple MacBook Pro 14-inch (M5)",
+          specs: "Apple M5 chip · 512GB SSD",
+          price: 2300000,
+          image: "Images/Apple MacBook Pro 14-inch (M5).jpg",
+          fit: "contain",
+        },
+      ];
+
+      /* ===================== end of editable block ===================== */
+
+      const WA_ICON =
+        '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.9L2 22l5.25-1.38A9.9 9.9 0 1 0 12.04 2Zm0 18.1c-1.5 0-2.9-.4-4.1-1.1l-.3-.18-3.1.82.83-3.03-.2-.31a8.1 8.1 0 1 1 6.87 3.8Zm4.45-6.06c-.24-.12-1.44-.71-1.66-.79-.22-.08-.39-.12-.55.12-.16.24-.63.79-.77.95-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.55-1.32-.75-1.8-.2-.47-.4-.41-.55-.42h-.47c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.12 3.64.58.25 1.03.4 1.38.51.58.18 1.1.16 1.52.1.46-.07 1.44-.59 1.64-1.16.2-.57.2-1.06.14-1.16-.06-.1-.22-.16-.46-.28Z"/></svg>';
+
+      const grid = document.getElementById("grid");
+      const input = document.getElementById("q");
+      const clearBtn = document.getElementById("clear");
+      const countEl = document.getElementById("count");
+      const chipsEl = document.getElementById("chips");
+
+      const formatPrice = (n) => CURRENCY + n.toLocaleString("en-NG");
+      const waUrl = (text) =>
+        "https://wa.me/" +
+        WHATSAPP_NUMBER +
+        "?text=" +
+        encodeURIComponent(text);
+      const escapeHtml = (s) =>
+        s.replace(
+          /[&<>"]/g,
+          (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c],
+        );
+      const squash = (s) =>
+        s
+          .toLowerCase()
+          .replace(/\+/g, " plus ")
+          .replace(/[^a-z0-9]/g, ""); // "EliteBook 840 G8" -> "elitebook840g8"
+      const slug = (s) =>
+        s
+          .toLowerCase()
+          .replace(/\+/g, " plus ")
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/^-|-$/g, "");
+
+      LAPTOPS.forEach((p) => {
+        p._key = squash(p.name);
+        p._specs = squash(p.specs || "");
+      });
+      const requestedProduct = new URLSearchParams(location.search).get(
+        "product",
+      );
+      const requestedProductIndex = requestedProduct
+        ? LAPTOPS.findIndex((p) => p._key === squash(requestedProduct))
+        : -1;
+
+      // ----- Search: every word typed must appear in the name or the specs ("elitebook 840", "macbook m1", "i7" all work) -----
+      function matches(p, q) {
+        return q
+          .split(/\s+/)
+          .map(squash)
+          .filter(Boolean)
+          .every((w) => p._key.includes(w) || p._specs.includes(w));
+      }
+
+      // ----- Placeholder art for laptops that have no photo yet -----
+      const LOOKS = {
+        HP: { body: "#c8d1e2", screen: ["#4f8cff", "#0b1a5c"] },
+        Dell: { body: "#b7bcc6", screen: ["#35b6d8", "#0b2a4a"] },
+        "Lenovo ThinkPad": {
+          body: "#2b2d33",
+          screen: ["#e0466a", "#1b1030"],
+          dot: true,
+        },
+        "Apple MacBook": { body: "#dcdde2", screen: ["#c07af0", "#1b2a8a"] },
+      };
+      function placeholder(p, i) {
+        const look = LOOKS[p.brand] || LOOKS.HP;
+        return `<svg viewBox="0 0 200 150" role="img" aria-label="${escapeHtml(p.name)}">
+      <defs><linearGradient id="g${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${look.screen[0]}"/><stop offset="1" stop-color="${look.screen[1]}"/></linearGradient></defs>
+      <rect x="32" y="14" width="136" height="90" rx="7" fill="#0f1115"/>
+      <rect x="37" y="19" width="126" height="80" rx="3" fill="url(#g${i})"/>
+      <path d="M12 106h176l-8 13a5 5 0 0 1-4 2H24a5 5 0 0 1-4-2l-8-13Z" fill="${look.body}"/>
+      <rect x="82" y="106" width="36" height="4" rx="2" fill="#000" opacity=".22"/>
+      ${look.dot ? '<circle cx="100" cy="113" r="2" fill="#e4262c"/>' : ""}
+    </svg>`;
+      }
+
+      function card(p, i) {
+        const src =
+          p.image ||
+          (AUTO_IMAGES ? IMAGE_FOLDER + slug(p.name) + IMAGE_EXTENSION : "");
+        const photo = src
+          ? `<img data-i="${i}" src="${src}" alt="${escapeHtml(p.name)}" loading="lazy" style="object-fit:${p.fit || DEFAULT_FIT}">`
+          : placeholder(p, i);
+        const text = MESSAGE.replace("{name}", p.name)
+          .replace("{specs}", p.specs || "")
+          .replace("{price}", formatPrice(p.price))
+          .replace(" ()", "");
+        return `<li class="card${i === requestedProductIndex ? " requested" : ""}" id="product-${i}">
+      <div class="photo">${photo}</div>
+      <h2 class="name">${escapeHtml(p.name)}</h2>
+      <p class="specs">${escapeHtml(p.specs || "")}</p>
+      <p class="price">${formatPrice(p.price)}</p>
+      <a class="get" href="${waUrl(text)}" target="_blank" rel="noopener noreferrer" aria-label="Get ${escapeHtml(p.name)} on WhatsApp">${WA_ICON} Get Now</a>
+    </li>`;
+      }
+
+      // ----- Brand filter buttons (built from the list above) -----
+      const brands = [];
+      LAPTOPS.forEach((p) => {
+        if (!brands.includes(p.brand)) brands.push(p.brand);
+      });
+      let activeBrand = "";
+
+      function renderChips() {
+        chipsEl.innerHTML = ["", ...brands]
+          .map(
+            (b) =>
+              `<button type="button" class="chip${b === activeBrand ? " active" : ""}" data-brand="${escapeHtml(b)}">${b || "All"}</button>`,
+          )
+          .join("");
+      }
+      chipsEl.addEventListener("click", (e) => {
+        const b = e.target.closest("[data-brand]");
+        if (!b) return;
+        activeBrand = b.dataset.brand;
+        if (!activeBrand) input.value = ""; // "All" also clears the search box
+        render();
+      });
+
+      function render() {
+        const q = input.value.trim();
+        clearBtn.classList.toggle("show", q.length > 0);
+        const list = LAPTOPS.filter(
+          (p) =>
+            (!activeBrand || p.brand === activeBrand) && (!q || matches(p, q)),
+        );
+        if (requestedProductIndex >= 0) {
+          list.sort(
+            (a, b) =>
+              Number(LAPTOPS.indexOf(b) === requestedProductIndex) -
+              Number(LAPTOPS.indexOf(a) === requestedProductIndex),
+          );
+        }
+
+        if (list.length) {
+          grid.innerHTML = list
+            .map((p) => card(p, LAPTOPS.indexOf(p)))
+            .join("");
+          // if a photo file is missing, swap in the drawn placeholder
+          grid.querySelectorAll("img[data-i]").forEach((img) =>
+            img.addEventListener(
+              "error",
+              () => {
+                const i = +img.dataset.i;
+                img.parentElement.innerHTML = placeholder(LAPTOPS[i], i);
+              },
+              { once: true },
+            ),
+          );
+          const filters = [activeBrand, q && `“${q}”`]
+            .filter(Boolean)
+            .join(" · ");
+          countEl.textContent = filters
+            ? `${list.length} result${list.length > 1 ? "s" : ""} for ${filters}`
+            : `Showing all ${LAPTOPS.length} laptops`;
+        } else {
+          const what = q || activeBrand || "this laptop";
+          grid.innerHTML = `<li class="empty">
+        <h2>No laptop found for “${escapeHtml(what)}”</h2>
+        <p>Check the spelling, or ask us - we may be able to get it for you.</p>
+        <a class="get" href="${waUrl(NOT_FOUND_MESSAGE.replace("{query}", what))}" target="_blank" rel="noopener noreferrer">${WA_ICON} Ask on WhatsApp</a>
+      </li>`;
+          countEl.textContent = "No results";
+        }
+        renderChips();
+      }
+
+      input.addEventListener("input", render);
+      clearBtn.addEventListener("click", () => {
+        input.value = "";
+        render();
+        input.focus();
+      });
+      document.getElementById("search-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        render();
+      });
+
+      render();
+      if (requestedProductIndex >= 0) {
+        requestAnimationFrame(() => {
+          const selectedCard = document.getElementById(`product-${requestedProductIndex}`);
+          selectedCard?.scrollIntoView({ block: "start", behavior: "smooth" });
+        });
+      }
+    </script>
+  </body>
+</html>
